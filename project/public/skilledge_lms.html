@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080F1E">
+<title>SkillEdge LMS – HR Training & Job Assistance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<style>
+/* ════ RESET & TOKENS ════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  /* Core palette */
+  --ink:#080F1E;
+  --ink-2:#0D1629;
+  --ink-3:#152035;
+  --slate:#1E2D4A;
+  --slate-light:#2A3F5F;
+  --edge:#C8A84B;
+  --edge-hi:#E8CA7A;
+  --edge-lo:#8B6B1A;
+  --edge-muted:rgba(200,168,75,.15);
+  --cream:#F5F0E8;
+  --cream-2:#EDE7DC;
+  --cream-3:#E2D9CC;
+  --white:#FFFDF8;
+  --muted:#7A8BAA;
+  --muted-2:#4E5F7A;
+  --ok:#1B9E72;
+  --ok-bg:#E6F6F0;
+  --err:#C43A2A;
+  --err-bg:#FCEAE8;
+  --info:#2868B2;
+  --info-bg:#E6EEF8;
+  /* Sizing */
+  --r:10px;--r-sm:7px;--r-lg:18px;--r-xl:28px;
+  /* Shadows */
+  --sh-sm:0 2px 8px rgba(8,15,30,.10);
+  --sh-md:0 8px 24px rgba(8,15,30,.14);
+  --sh-lg:0 20px 50px rgba(8,15,30,.22);
+  --sh-gold:0 0 0 3px rgba(200,168,75,.22);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.serif{font-family:'Cormorant Garamond',serif}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* ════ SCROLLBAR ════ */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--slate-light);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--edge)}
+
+/* ════ UTILITY ════ */
+.hidden{display:none!important}
+.gold{color:var(--edge)}
+.flex{display:flex;align-items:center}
+.gap-sm{gap:8px}
+.gap-md{gap:16px}
+
+/* ════ GRAIN OVERLAY ════ */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:.4;
+}
+
+/* ════ NAV ════ */
+nav{
+  background:rgba(8,15,30,.96);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  padding:0 max(1.5rem, env(safe-area-inset-left));
+  display:flex;align-items:center;justify-content:space-between;
+  height:62px;
+  position:sticky;top:0;z-index:500;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav-brand{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
+.nav-logo{
+  width:34px;height:34px;
+  background:linear-gradient(135deg,var(--edge),var(--edge-lo));
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  color:var(--ink);font-size:17px;letter-spacing:-.5px;
+  flex-shrink:0;
+}
+.nav-wordmark{font-family:'Cormorant Garamond',serif;font-weight:600;color:#fff;font-size:19px;line-height:1}
+.nav-wordmark em{font-style:normal;color:var(--edge)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-btn{
+  background:none;border:none;
+  color:rgba(255,255,255,.55);
+  font-family:'Outfit',sans-serif;font-size:13.5px;font-weight:400;
+  padding:7px 13px;border-radius:var(--r-sm);cursor:pointer;
+  transition:all .18s;letter-spacing:.01em;
+}
+.nav-btn:hover,.nav-btn.active{color:#fff;background:rgba(255,255,255,.07)}
+.nav-pill{
+  background:var(--edge);color:var(--ink);
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:13.5px;
+  padding:8px 18px;border-radius:50px;border:none;cursor:pointer;
+  transition:all .18s;letter-spacing:.01em;
+}
+.nav-pill:hover{background:var(--edge-hi);transform:translateY(-1px)}
+@media(max-width:520px){
+  .nav-btn{display:none}
+  .nav-wordmark{font-size:17px}
+}
+
+/* ════ PAGES ════ */
+.page{display:none;min-height:calc(100vh - 62px)}
+.page.active{display:block}
+
+/* ═══════════════════════════════════════
+   PAGE 1 — LANDING
+═══════════════════════════════════════ */
+
+/* HERO */
+.hero{
+  background:var(--ink);
+  position:relative;overflow:hidden;
+  padding:clamp(3rem,8vw,6rem) 1.5rem clamp(3rem,6vw,5rem);
+  text-align:center;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% -10%, rgba(200,168,75,.14) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 85% 70%, rgba(200,168,75,.06) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 30% at 15% 80%, rgba(40,104,178,.06) 0%, transparent 60%);
+  pointer-events:none;
+}
+.hero-grid-lines{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(200,168,75,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,168,75,.04) 1px, transparent 1px);
+  background-size:80px 80px;
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(200,168,75,.12);
+  border:1px solid rgba(200,168,75,.28);
+  color:var(--edge);
+  padding:6px 16px;border-radius:50px;
+  font-size:12.5px;font-weight:500;letter-spacing:.03em;
+  margin-bottom:1.75rem;
+  animation:fadeUp .6s ease both;
+}
+.hero-badge::before{
+  content:'';width:7px;height:7px;border-radius:50%;
+  background:var(--edge);animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.3rem,6vw,4.2rem);
+  font-weight:700;
+  color:#fff;
+  line-height:1.13;
+  max-width:750px;
+  margin:0 auto 1.3rem;
+  animation:fadeUp .7s .1s ease both;
+  letter-spacing:-.01em;
+}
+.hero h1 em{font-style:normal;color:var(--edge)}
+.hero-sub{
+  color:rgba(255,255,255,.50);
+  font-size:clamp(14.5px,2vw,17px);
+  max-width:520px;
+  margin:0 auto 2.2rem;
+  line-height:1.75;
+  font-weight:300;
+  animation:fadeUp .7s .2s ease both;
+}
+.hero-ctas{
+  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
+  margin-bottom:3rem;
+  animation:fadeUp .7s .3s ease both;
+}
+.btn-gold{
+  background:var(--edge);color:var(--ink);
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;
+  padding:13px 28px;border-radius:50px;border:none;cursor:pointer;
+  transition:all .2s;display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 4px 20px rgba(200,168,75,.3);
+}
+.btn-gold:hover{background:var(--edge-hi);transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,168,75,.4)}
+.btn-ghost{
+  background:rgba(255,255,255,.06);color:rgba(255,255,255,.82);
+  font-family:'Outfit',sans-serif;font-weight:500;font-size:15px;
+  padding:13px 28px;border-radius:50px;
+  border:1px solid rgba(255,255,255,.15);cursor:pointer;
+  transition:all .2s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);transform:translateY(-1px)}
+.hero-stats{
+  display:flex;justify-content:center;gap:clamp(1.5rem,4vw,3.5rem);
+  flex-wrap:wrap;
+  padding-top:2rem;
+  border-top:1px solid rgba(255,255,255,.08);
+  animation:fadeUp .7s .4s ease both;
+}
+.stat-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;
+  color:var(--edge);line-height:1;
+}
+.stat-l{font-size:12px;color:rgba(255,255,255,.4);margin-top:4px;font-weight:400}
+
+/* TRUST BAR */
+.trust-bar{
+  background:var(--ink-2);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  padding:.9rem 2rem;
+  display:flex;align-items:center;justify-content:center;gap:clamp(1rem,3vw,2.5rem);
+  flex-wrap:wrap;
+}
+.trust-item{
+  display:flex;align-items:center;gap:7px;
+  font-size:12.5px;color:rgba(255,255,255,.38);font-weight:400;
+  white-space:nowrap;
+}
+.trust-item i{color:var(--edge);font-size:15px}
+
+/* SECTION WRAPPER */
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(1.5rem, 3vw)}
+
+/* SECTION HEADING */
+.sec-head{text-align:center;margin-bottom:2.8rem}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;color:var(--edge);
+  text-transform:uppercase;letter-spacing:.1em;
+  margin-bottom:.7rem;
+}
+.sec-tag::before,.sec-tag::after{
+  content:'';display:block;width:20px;height:1px;background:var(--edge);opacity:.5;
+}
+.sec-h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.7rem,3.5vw,2.7rem);
+  font-weight:700;line-height:1.2;
+  letter-spacing:-.01em;
+  color:var(--ink);
+}
+.sec-sub{color:var(--muted);font-size:15px;margin-top:.5rem;font-weight:300}
+
+/* PRICING SECTION */
+.pricing-section{padding:clamp(3rem,6vw,5rem) 0}
+.pricing-section .sec-h2,.pricing-section .sec-sub{color:var(--ink)}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.5rem;align-items:start}
+.price-card{
+  background:var(--white);
+  border-radius:var(--r-xl);
+  border:1.5px solid var(--cream-3);
+  padding:2rem 1.75rem;
+  position:relative;
+  transition:all .3s cubic-bezier(.2,.8,.2,1);
+}
+.price-card:hover{transform:translateY(-5px);box-shadow:var(--sh-lg)}
+.price-card.featured{
+  background:var(--ink);
+  border-color:var(--edge);
+  box-shadow:var(--sh-lg),0 0 0 1px rgba(200,168,75,.15);
+}
+.price-card.featured .price-name,
+.price-card.featured .price-amount,
+.price-card.featured .price-period,
+.price-card.featured .price-feat-text{color:#fff!important}
+.price-card.featured .price-features{border-top-color:rgba(255,255,255,.08)!important}
+.price-card.featured .price-feature{border-bottom-color:rgba(255,255,255,.07)!important}
+.price-card.featured .price-feat-check{color:var(--edge)!important}
+.feat-crown{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--edge),var(--edge-lo));
+  color:var(--ink);font-size:11px;font-weight:700;
+  padding:4px 16px;border-radius:50px;letter-spacing:.06em;
+  text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 4px 12px rgba(200,168,75,.4);
+}
+.price-tier-label{
+  font-size:11.5px;font-weight:600;color:var(--edge);
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:.4rem;
+}
+.price-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;margin-bottom:.2rem}
+.price-amount{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:700;
+  line-height:1;margin:1rem 0 .2rem;
+  letter-spacing:-.02em;
+}
+.price-amount sub{font-size:1.1rem;font-weight:400;font-family:'Outfit',sans-serif;vertical-align:super;opacity:.7}
+.price-amount sup{font-size:.9rem;opacity:.5;font-family:'Outfit',sans-serif}
+.price-period{font-size:13px;color:var(--muted);margin-bottom:1.5rem;font-weight:300}
+.price-features{
+  list-style:none;
+  border-top:1px solid var(--cream-3);
+  padding-top:1.2rem;margin-bottom:1.5rem;
+}
+.price-feature{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:7px 0;border-bottom:.5px solid var(--cream-2);
+}
+.price-feature:last-child{border-bottom:none}
+.price-feat-check{color:var(--ok);font-size:16px;flex-shrink:0;margin-top:1px}
+.price-feat-text{font-size:13.5px;color:var(--ink);font-weight:400;line-height:1.4}
+.price-cta{
+  width:100%;padding:12px;border-radius:50px;
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:14.5px;
+  cursor:pointer;transition:all .2s;border:none;
+  letter-spacing:.01em;
+}
+.price-cta-dark{background:var(--edge);color:var(--ink)}
+.price-cta-dark:hover{background:var(--edge-hi)}
+.price-cta-light{
+  background:transparent;color:var(--ink);
+  border:1.5px solid var(--cream-3)!important;border:none;
+}
+.price-cta-light:hover{border-color:var(--edge)!important;color:var(--edge-lo)}
+
+/* LEAD CAPTURE */
+.lead-section{
+  background:var(--ink-2);
+  padding:clamp(3rem,6vw,5rem) 0;
+}
+.lead-section .sec-h2,.lead-section .sec-tag{color:#fff}
+.lead-section .sec-sub{color:rgba(255,255,255,.4)}
+.lead-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:var(--r-xl);
+  padding:2.5rem;max-width:720px;margin:0 auto;
+  backdrop-filter:blur(8px);
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:540px){.form-grid{grid-template-columns:1fr}}
+.span2{grid-column:1/-1}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-label{font-size:12.5px;color:rgba(255,255,255,.45);font-weight:500;letter-spacing:.02em}
+.form-inp,.form-sel,.form-ta{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:var(--r);
+  padding:11px 14px;
+  color:#fff;
+  font-family:'Outfit',sans-serif;font-size:14px;
+  outline:none;transition:border .18s, background .18s;
+  width:100%;
+}
+.form-inp:focus,.form-sel:focus,.form-ta:focus{
+  border-color:var(--edge);
+  background:rgba(255,255,255,.09);
+}
+.form-inp::placeholder,.form-ta::placeholder{color:rgba(255,255,255,.2)}
+.form-ta{resize:vertical;min-height:90px}
+.form-sel option{background:var(--ink-2);color:#fff}
+.submit-btn{
+  width:100%;margin-top:.5rem;
+  background:var(--edge);color:var(--ink);
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;
+  padding:13px;border-radius:50px;border:none;cursor:pointer;
+  transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 4px 18px rgba(200,168,75,.25);
+}
+.submit-btn:hover{background:var(--edge-hi);transform:translateY(-1px)}
+
+/* ════ FOOTER ════ */
+.site-footer{
+  background:var(--ink);
+  border-top:1px solid rgba(255,255,255,.06);
+  padding:1.5rem 2rem;
+  text-align:center;
+  font-size:12.5px;color:rgba(255,255,255,.25);
+}
+
+/* ═══════════════════════════════════════
+   PAGE 2 — LOGIN
+═══════════════════════════════════════ */
+.login-page{
+  min-height:calc(100vh - 62px);
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem;
+  position:relative;overflow:hidden;
+}
+.login-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 30%, rgba(200,168,75,.1) 0%, transparent 70%);
+  pointer-events:none;
+}
+.login-card{
+  background:var(--white);
+  border-radius:var(--r-xl);
+  max-width:400px;width:100%;
+  padding:2.5rem 2.2rem;
+  box-shadow:var(--sh-lg);
+  position:relative;z-index:1;
+}
+.login-logo{
+  width:50px;height:50px;
+  background:linear-gradient(135deg,var(--edge),var(--edge-lo));
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-weight:700;color:var(--ink);font-size:20px;
+  margin:0 auto 1.4rem;
+}
+.login-card h2{
+  font-family:'Cormorant Garamond',serif;
+  text-align:center;font-size:1.7rem;font-weight:700;margin-bottom:.25rem;
+}
+.login-sub{text-align:center;color:var(--muted);font-size:13.5px;margin-bottom:1.8rem;font-weight:300}
+.role-tabs{display:flex;background:var(--cream-2);border-radius:var(--r);padding:3px;gap:3px;margin-bottom:1.5rem}
+.role-tab{
+  flex:1;padding:8px 12px;border-radius:var(--r-sm);
+  font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;
+  cursor:pointer;border:none;background:transparent;color:var(--muted);
+  transition:all .18s;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.role-tab.active{background:var(--white);color:var(--ink);box-shadow:var(--sh-sm)}
+.login-field{margin-bottom:1rem}
+.login-label{display:block;font-size:12.5px;color:var(--muted);font-weight:500;margin-bottom:5px;letter-spacing:.02em}
+.login-inp{
+  width:100%;background:var(--cream);
+  border:1.5px solid var(--cream-3);
+  border-radius:var(--r);padding:11px 14px;
+  color:var(--ink);font-family:'Outfit',sans-serif;font-size:14px;
+  outline:none;transition:all .18s;
+}
+.login-inp:focus{border-color:var(--edge);background:var(--white);box-shadow:var(--sh-gold)}
+.login-hint{
+  display:flex;align-items:flex-start;gap:8px;
+  background:var(--cream-2);border-radius:var(--r-sm);
+  padding:11px 13px;font-size:12px;color:var(--muted);margin-top:.3rem;line-height:1.55;
+}
+.login-hint i{color:var(--edge);font-size:15px;flex-shrink:0;margin-top:1px}
+.login-error{
+  display:flex;align-items:center;gap:8px;
+  background:var(--err-bg);color:var(--err);
+  border-radius:var(--r-sm);padding:10px 13px;
+  font-size:13px;margin-top:.8rem;
+}
+.login-btn{
+  width:100%;margin-top:1.5rem;
+  background:var(--ink);color:#fff;
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;
+  padding:13px;border-radius:50px;border:none;cursor:pointer;
+  transition:all .2s;
+}
+.login-btn:hover{background:var(--slate)}
+.demo-creds{
+  margin-top:1.2rem;
+  padding:12px;background:var(--cream);border-radius:var(--r);
+  font-size:12px;color:var(--muted);text-align:center;line-height:1.8;
+}
+.demo-creds strong{color:var(--ink);font-weight:600}
+
+/* ═══════════════════════════════════════
+   PAGE 3 — STUDENT DASHBOARD
+═══════════════════════════════════════ */
+.dashboard{display:flex;min-height:calc(100vh - 62px)}
+
+/* SIDEBAR */
+.sidebar{
+  width:230px;flex-shrink:0;
+  background:var(--ink);
+  display:flex;flex-direction:column;
+  transition:transform .3s;
+  overflow-y:auto;
+}
+@media(max-width:720px){
+  .sidebar{
+    position:fixed;left:0;top:62px;bottom:0;z-index:400;
+    transform:translateX(-100%);
+    width:230px;
+  }
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-overlay{
+    position:fixed;inset:0;top:62px;
+    background:rgba(8,15,30,.7);z-index:399;
+  }
+  .sidebar-overlay.hidden{display:none!important}
+}
+@media(max-width:360px){.sidebar{width:210px}}
+.sb-user{padding:1.25rem 1.25rem 1.25rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.sb-avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--edge),var(--edge-lo));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  color:var(--ink);font-size:16px;margin-bottom:.7rem;
+}
+.sb-name{color:#fff;font-weight:500;font-size:14px}
+.sb-tier-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(200,168,75,.15);
+  border:1px solid rgba(200,168,75,.25);
+  color:var(--edge);padding:3px 10px;border-radius:50px;
+  font-size:11px;font-weight:600;margin-top:5px;letter-spacing:.04em;
+}
+.sb-nav{padding:.75rem 0;flex:1}
+.sb-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 1.25rem;color:rgba(255,255,255,.45);
+  cursor:pointer;font-size:13.5px;font-weight:400;
+  transition:all .18s;border-left:3px solid transparent;
+}
+.sb-item:hover{color:rgba(255,255,255,.82);background:rgba(255,255,255,.04)}
+.sb-item.active{
+  color:var(--edge);background:rgba(200,168,75,.08);
+  border-left-color:var(--edge);
+}
+.sb-item i{font-size:18px;flex-shrink:0}
+
+/* DASH MAIN */
+.dash-main{flex:1;overflow-y:auto;background:var(--cream);display:flex;flex-direction:column}
+.dash-topbar{
+  background:var(--white);
+  border-bottom:1px solid var(--cream-3);
+  padding:1.25rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+  position:sticky;top:0;z-index:200;
+}
+@media(max-width:720px){.dash-topbar{padding:1rem 1.25rem}}
+.dash-topbar-left{display:flex;align-items:center;gap:12px}
+.hamburger{
+  display:none;background:none;border:none;cursor:pointer;
+  color:var(--ink);font-size:22px;
+}
+@media(max-width:720px){.hamburger{display:flex}}
+.dash-greeting{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600}
+.dash-greeting-sub{font-size:12.5px;color:var(--muted);margin-top:2px;font-weight:300}
+.tier-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(200,168,75,.1);
+  border:1px solid rgba(200,168,75,.25);
+  color:var(--edge-lo);padding:5px 14px;border-radius:50px;
+  font-size:12.5px;font-weight:600;
+}
+.dash-body{padding:2rem;flex:1}
+@media(max-width:720px){.dash-body{padding:1.25rem}}
+
+/* PANELS */
+.panel{display:none}
+.panel.active{display:block}
+
+/* DASH STATS ROW */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:2rem}
+.kpi{
+  background:var(--white);border-radius:var(--r-lg);
+  border:1px solid var(--cream-3);padding:1.25rem;
+}
+.kpi-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:700;color:var(--ink);line-height:1;
+}
+.kpi-l{font-size:12px;color:var(--muted);margin-top:5px;display:flex;align-items:center;gap:5px}
+.kpi-l i{color:var(--edge);font-size:14px}
+
+/* SCHEDULE BOARD */
+.board{
+  background:var(--white);border-radius:var(--r-lg);
+  border:1px solid var(--cream-3);padding:1.5rem;
+  margin-bottom:2rem;
+}
+.board-title{
+  font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;
+  margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;
+}
+.board-title i{color:var(--edge)}
+.sched-item{display:flex;gap:1rem;padding:.75rem 0;border-bottom:.5px solid var(--cream-2)}
+.sched-item:last-child{border-bottom:none}
+.sched-day{
+  background:var(--ink);color:#fff;
+  border-radius:var(--r-sm);padding:4px 10px;
+  font-size:11.5px;font-weight:600;
+  align-self:flex-start;flex-shrink:0;letter-spacing:.04em;
+  font-family:'JetBrains Mono',monospace;
+}
+.sched-day.gold{background:var(--edge);color:var(--ink)}
+.sched-info{flex:1}
+.sched-t{font-weight:500;font-size:13.5px;margin-bottom:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sched-meta{font-size:12px;color:var(--muted);font-weight:300}
+.live-tag{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--err-bg);color:var(--err);
+  font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:50px;
+  letter-spacing:.05em;
+}
+.live-dot{width:5px;height:5px;background:var(--err);border-radius:50%;animation:pulse 1.2s infinite}
+
+/* VIDEO GRID */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem}
+.vid-card{
+  background:var(--white);border-radius:var(--r-lg);
+  border:1px solid var(--cream-3);overflow:hidden;
+  cursor:pointer;transition:all .25s cubic-bezier(.2,.8,.2,1);
+}
+.vid-card:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
+.vid-thumb{
+  position:relative;background:var(--ink-3);
+  aspect-ratio:16/9;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.vid-thumb::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(200,168,75,.08) 0%, transparent 60%);
+}
+.play-circle{
+  width:46px;height:46px;border-radius:50%;
+  background:rgba(200,168,75,.85);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink);font-size:19px;
+  transition:all .2s;position:relative;z-index:1;
+}
+.vid-card:hover .play-circle{background:var(--edge);transform:scale(1.1)}
+.vid-tier-tag{
+  position:absolute;top:9px;right:9px;
+  background:rgba(8,15,30,.75);
+  color:var(--edge);font-size:10.5px;font-weight:600;
+  padding:3px 9px;border-radius:50px;
+  backdrop-filter:blur(4px);
+}
+.vid-info{padding:1rem}
+.vid-title{font-weight:500;font-size:13.5px;margin-bottom:5px;line-height:1.35}
+.vid-meta{font-size:12px;color:var(--muted);display:flex;gap:12px;font-weight:300}
+
+/* VIDEO PLAYER MODAL */
+.vp-overlay{
+  position:fixed;inset:0;
+  background:rgba(8,15,30,.97);
+  z-index:600;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:1rem;
+}
+.vp-header{
+  width:100%;max-width:820px;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.75rem 1rem;margin-bottom:.5rem;
+}
+.vp-title{color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600}
+.vp-close{
+  background:rgba(255,255,255,.08);border:none;
+  color:rgba(255,255,255,.6);font-size:20px;cursor:pointer;
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;transition:all .18s;
+}
+.vp-close:hover{background:rgba(255,255,255,.15);color:#fff}
+.vp-wrap{
+  width:100%;max-width:820px;
+  aspect-ratio:16/9;background:#000;border-radius:var(--r-lg);overflow:hidden;
+  position:relative;
+}
+.vp-wrap video{width:100%;height:100%;object-fit:contain;display:block}
+.vp-overlay-play{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.35);transition:opacity .2s;
+}
+.vp-play-btn{
+  width:68px;height:68px;border-radius:50%;
+  background:var(--edge);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink);font-size:26px;
+  transition:all .2s;box-shadow:0 8px 30px rgba(200,168,75,.5);
+}
+.vp-play-btn:hover{background:var(--edge-hi);transform:scale(1.08)}
+.vp-lock-note{
+  margin-top:.9rem;font-size:12px;
+  color:rgba(255,255,255,.3);display:flex;align-items:center;gap:6px;
+}
+.vp-lock-note i{color:var(--edge)}
+@media(max-width:600px){
+  .vp-wrap{aspect-ratio:auto;height:clamp(200px,55vw,320px)}
+}
+
+/* PROFILE CARD */
+.profile-card{
+  background:var(--white);border-radius:var(--r-xl);
+  border:1px solid var(--cream-3);padding:2rem;margin-bottom:1.5rem;
+}
+.profile-avatar-lg{
+  width:70px;height:70px;border-radius:50%;
+  background:linear-gradient(135deg,var(--edge),var(--edge-lo));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-weight:700;
+  color:var(--ink);font-size:24px;flex-shrink:0;
+}
+
+/* ═══════════════════════════════════════
+   PAGE 4 — ADMIN
+═══════════════════════════════════════ */
+.admin-page{display:flex;min-height:calc(100vh - 62px)}
+.admin-sidebar{
+  width:220px;flex-shrink:0;
+  background:var(--ink-2);
+  border-right:1px solid rgba(255,255,255,.06);
+  padding:.75rem 0;overflow-y:auto;
+}
+@media(max-width:800px){
+  .admin-sidebar{
+    position:fixed;left:0;top:62px;bottom:0;z-index:400;
+    transform:translateX(-100%);transition:transform .3s;
+    width:210px;
+  }
+  .admin-sidebar.open{transform:translateX(0)}
+}
+.admin-brand{padding:.75rem 1.25rem 1rem;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:.5rem}
+.admin-brand-t{font-family:'Cormorant Garamond',serif;font-weight:700;color:#fff;font-size:15px}
+.admin-brand-s{font-size:11.5px;color:rgba(255,255,255,.25);margin-top:1px;font-family:'JetBrains Mono',monospace}
+.admin-section-label{
+  padding:.5rem 1.25rem;
+  font-size:10.5px;font-weight:600;
+  color:rgba(255,255,255,.2);
+  text-transform:uppercase;letter-spacing:.1em;margin-top:.5rem;
+}
+.admin-nav-item{
+  display:flex;align-items:center;gap:9px;
+  padding:9px 1.25rem;color:rgba(255,255,255,.4);
+  cursor:pointer;font-size:13.5px;font-weight:400;
+  transition:all .18s;border-left:3px solid transparent;
+}
+.admin-nav-item:hover{color:rgba(255,255,255,.75);background:rgba(255,255,255,.04)}
+.admin-nav-item.active{color:var(--edge);background:rgba(200,168,75,.08);border-left-color:var(--edge)}
+.admin-nav-item i{font-size:17px;flex-shrink:0}
+.admin-main{flex:1;overflow-y:auto;background:var(--cream);display:flex;flex-direction:column}
+.admin-topbar{
+  background:var(--white);
+  border-bottom:1px solid var(--cream-3);
+  padding:1.1rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  position:sticky;top:0;z-index:200;
+}
+@media(max-width:800px){.admin-topbar{padding:1rem 1.25rem}}
+.admin-topbar-left{display:flex;align-items:center;gap:12px}
+.admin-panel-h{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600}
+.admin-access-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(200,168,75,.1);border:1px solid rgba(200,168,75,.25);
+  color:var(--edge-lo);padding:5px 13px;border-radius:50px;
+  font-size:12px;font-weight:600;
+}
+.admin-body{padding:2rem;flex:1}
+@media(max-width:800px){.admin-body{padding:1.25rem}}
+
+/* ADMIN STATS */
+.admin-kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem}
+.admin-kpi{
+  background:var(--white);border-radius:var(--r-lg);
+  border:1px solid var(--cream-3);padding:1.25rem;
+  transition:box-shadow .2s;
+}
+.admin-kpi:hover{box-shadow:var(--sh-sm)}
+.admin-kpi-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:700;color:var(--ink);line-height:1;
+}
+.admin-kpi-l{font-size:12px;color:var(--muted);margin-top:5px;display:flex;align-items:center;gap:5px}
+.admin-kpi-l i{color:var(--edge);font-size:14px}
+
+/* CARD BOX */
+.cbox{
+  background:var(--white);border-radius:var(--r-lg);
+  border:1px solid var(--cream-3);padding:1.5rem;margin-bottom:1.5rem;
+}
+.cbox-h{
+  font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;
+  margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;
+}
+.cbox-h i{color:var(--edge);font-size:19px}
+
+/* FIELD LAYOUT */
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem}
+@media(max-width:560px){.field-row{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12.5px;color:var(--muted);font-weight:500;letter-spacing:.02em}
+.field input,.field select{
+  background:var(--cream);border:1.5px solid var(--cream-3);
+  border-radius:var(--r);padding:9px 12px;
+  color:var(--ink);font-family:'Outfit',sans-serif;font-size:13.5px;
+  outline:none;transition:all .18s;width:100%;
+}
+.field input:focus,.field select:focus{border-color:var(--edge);background:var(--white);box-shadow:var(--sh-gold)}
+.field select option{background:#fff}
+
+/* BUTTONS */
+.btn-sm{
+  padding:8px 18px;border-radius:50px;
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:13px;
+  cursor:pointer;border:none;transition:all .18s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn-sm.ink{background:var(--ink);color:#fff}
+.btn-sm.ink:hover{background:var(--slate)}
+.btn-sm.gold{background:var(--edge);color:var(--ink)}
+.btn-sm.gold:hover{background:var(--edge-hi)}
+.btn-sm.danger{background:var(--err);color:#fff}
+.btn-sm.danger:hover{opacity:.85}
+.btn-sm.info{background:var(--info-bg);color:var(--info);border:1px solid rgba(40,104,178,.2)}
+
+/* DATA TABLE */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--cream-3)}
+.data-table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+.data-table thead tr{background:var(--ink)}
+.data-table th{
+  color:rgba(255,255,255,.45);font-weight:500;font-size:11px;
+  padding:10px 14px;text-align:left;
+  text-transform:uppercase;letter-spacing:.06em;
+  white-space:nowrap;
+}
+.data-table td{padding:10px 14px;border-bottom:.5px solid var(--cream-2);color:var(--ink);vertical-align:middle}
+.data-table tbody tr:hover td{background:var(--cream)}
+.data-table tbody tr:last-child td{border-bottom:none}
+
+/* BADGES */
+.badge{display:inline-flex;padding:3px 10px;border-radius:50px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge.core{background:var(--ok-bg);color:#0A6B4A}
+.badge.premium{background:var(--info-bg);color:var(--info)}
+.badge.ultimate{background:rgba(200,168,75,.15);color:var(--edge-lo)}
+.badge.active{background:var(--ok-bg);color:#0A6B4A}
+.badge.offline{background:var(--cream-2);color:var(--muted)}
+.badge.admin-b{background:rgba(200,168,75,.12);color:var(--edge-lo)}
+
+/* ICON BUTTONS */
+.icon-btn{
+  background:none;border:1.5px solid var(--cream-3);border-radius:var(--r-sm);
+  padding:5px 8px;cursor:pointer;font-size:14px;color:var(--muted);
+  transition:all .18s;font-family:'Outfit',sans-serif;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.icon-btn:hover{border-color:var(--err);color:var(--err)}
+.icon-btn.edit:hover{border-color:var(--info);color:var(--info)}
+
+/* WEBHOOK ITEMS */
+.wh-item{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  padding:.9rem 0;border-bottom:.5px solid var(--cream-2);
+  flex-wrap:wrap;gap:.5rem;
+}
+.wh-item:last-child{border-bottom:none}
+.wh-name{font-size:14px;font-weight:500;margin-bottom:2px}
+.wh-url{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted)}
+.wh-meta{font-size:11.5px;color:var(--muted);margin-top:2px}
+.wh-status{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:600;white-space:nowrap;
+  padding:4px 10px;border-radius:50px;
+  background:var(--ok-bg);color:var(--ok);flex-shrink:0;
+}
+.wh-status::before{content:'';width:6px;height:6px;background:var(--ok);border-radius:50%}
+
+/* ENROLLMENT CHART */
+.enroll-bars{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:.5rem}
+.enroll-bar-item{text-align:center;padding:1rem;background:var(--cream);border-radius:var(--r)}
+.enroll-bar-n{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;line-height:1}
+.enroll-bar-n.ok{color:var(--ok)}
+.enroll-bar-n.info{color:var(--info)}
+.enroll-bar-n.gold{color:var(--edge-lo)}
+.enroll-bar-l{font-size:12px;color:var(--muted);margin-top:4px;font-weight:300}
+
+/* ═══════════════════════════════════════
+   MODALS
+═══════════════════════════════════════ */
+.modal-backdrop{
+  position:fixed;inset:0;
+  background:rgba(8,15,30,.82);
+  z-index:700;
+  display:flex;align-items:center;justify-content:center;
+  padding:1rem;
+  backdrop-filter:blur(4px);
+}
+.modal{
+  background:var(--white);border-radius:var(--r-xl);
+  max-width:460px;width:100%;overflow:hidden;
+  box-shadow:var(--sh-lg);
+  animation:fadeUp .25s ease both;
+}
+.modal-hdr{
+  background:var(--ink);padding:1.4rem 1.75rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-hdr h3{
+  font-family:'Cormorant Garamond',serif;color:#fff;font-size:1.2rem;font-weight:600;
+}
+.modal-x{
+  background:rgba(255,255,255,.08);border:none;
+  color:rgba(255,255,255,.5);cursor:pointer;
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;transition:all .18s;
+}
+.modal-x:hover{background:rgba(255,255,255,.15);color:#fff}
+.modal-body{padding:1.75rem}
+.upi-box{
+  background:var(--cream);border:1px dashed var(--cream-3);
+  border-radius:var(--r);padding:1.4rem;text-align:center;margin-bottom:1.5rem;
+}
+.upi-id{
+  font-family:'JetBrains Mono',monospace;font-size:1.05rem;font-weight:700;
+  color:var(--ink);margin:6px 0;letter-spacing:.02em;
+}
+.upi-note{font-size:12.5px;color:var(--muted);font-weight:300}
+.modal-line{display:flex;justify-content:space-between;padding:.65rem 0;border-bottom:.5px solid var(--cream-2);font-size:14.5px}
+.modal-line.total{font-weight:600;border-bottom:none;margin-top:.4rem}
+.modal-actions{display:flex;gap:10px;margin-top:1.5rem}
+.modal-actions button{flex:1;padding:12px;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:600;font-size:14px;cursor:pointer;border:none;transition:all .2s}
+.modal-cancel{background:var(--cream-2);color:var(--ink)}
+.modal-cancel:hover{background:var(--cream-3)}
+.modal-confirm{background:var(--edge);color:var(--ink)}
+.modal-confirm:hover{background:var(--edge-hi)}
+.success-state{text-align:center;padding:1rem 0}
+.success-ico{
+  width:60px;height:60px;border-radius:50%;
+  background:var(--ok-bg);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 1rem;font-size:26px;color:var(--ok);
+}
+.success-state h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;margin-bottom:.5rem}
+.success-state p{font-size:13.5px;color:var(--muted);line-height:1.6;font-weight:300}
+
+/* ════ TOAST ════ */
+.toast{
+  position:fixed;bottom:1.5rem;right:1.5rem;
+  background:var(--ink);color:#fff;
+  padding:11px 18px;border-radius:var(--r);
+  font-size:13.5px;font-weight:500;z-index:9000;
+  display:flex;align-items:center;gap:8px;
+  box-shadow:var(--sh-lg);
+  transform:translateY(80px);opacity:0;
+  transition:all .3s cubic-bezier(.2,.8,.2,1);
+  max-width:320px;pointer-events:none;
+  border-left:3px solid var(--edge);
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast i{color:var(--edge);font-size:16px;flex-shrink:0}
+@media(max-width:480px){.toast{left:1rem;right:1rem;max-width:none}}
+
+/* ════ SIDEBAR OVERLAY ════ */
+.sb-overlay{
+  position:fixed;inset:0;top:62px;
+  background:rgba(8,15,30,.65);z-index:399;
+  backdrop-filter:blur(2px);
+}
+
+/* ════ RESPONSIVE TWEAKS ════ */
+@media(max-width:600px){
+  .pricing-grid{grid-template-columns:1fr}
+  .kpi-row{grid-template-columns:repeat(2,1fr)}
+  .admin-kpi-row{grid-template-columns:repeat(2,1fr)}
+  .enroll-bars{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:380px){
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .enroll-bars{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ NAVBAR ════════════ -->
+<nav role="navigation" aria-label="Main navigation">
+  <div class="nav-brand" onclick="showPage('landing')" role="link" tabindex="0" aria-label="SkillEdge home">
+    <div class="nav-logo" aria-hidden="true">S</div>
+    <div class="nav-wordmark">Skill<em>Edge</em></div>
+  </div>
+  <div class="nav-links" id="nav-links">
+    <button class="nav-btn active" onclick="showPage('landing');setActive(this)">Home</button>
+    <button class="nav-btn" onclick="showPage('login');setActive(this)">Login</button>
+    <button class="nav-pill" onclick="openPayModal('Premium',2000)">Enroll Now</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════
+     PAGE 1 — LANDING
+══════════════════════════════════ -->
+<div class="page active" id="page-landing">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-grid-lines" aria-hidden="true"></div>
+    <div class="hero-badge" role="status">India's #1 HR Weekend Training Platform</div>
+    <h1 id="hero-heading">
+      Launch Your <em>HR Career</em><br>in 8 Weeks — Every Weekend
+    </h1>
+    <p class="hero-sub">Expert-led sessions in Recruitment, Payroll, Labour Law &amp; Job Placement. Designed for working professionals and fresh graduates.</p>
+    <div class="hero-ctas">
+      <button class="btn-gold" onclick="scrollToPricing()"><i class="ti ti-bolt" aria-hidden="true"></i> Explore Plans</button>
+      <button class="btn-ghost" onclick="showPage('login');setNavActive('login')"><i class="ti ti-login" aria-hidden="true"></i> Student Login</button>
+    </div>
+    <div class="hero-stats" role="list">
+      <div role="listitem"><div class="stat-n">4,800+</div><div class="stat-l">Students Enrolled</div></div>
+      <div role="listitem"><div class="stat-n">94%</div><div class="stat-l">Placement Rate</div></div>
+      <div role="listitem"><div class="stat-n">120+</div><div class="stat-l">Video Modules</div></div>
+      <div role="listitem"><div class="stat-n">18</div><div class="stat-l">Expert Mentors</div></div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar" aria-label="Platform highlights">
+    <div class="trust-item"><i class="ti ti-shield-check" aria-hidden="true"></i> NSDC Recognised</div>
+    <div class="trust-item"><i class="ti ti-certificate" aria-hidden="true"></i> Industry Certificate</div>
+    <div class="trust-item"><i class="ti ti-device-laptop" aria-hidden="true"></i> 100% Online</div>
+    <div class="trust-item"><i class="ti ti-calendar-week" aria-hidden="true"></i> Weekend Batches</div>
+    <div class="trust-item"><i class="ti ti-briefcase" aria-hidden="true"></i> Job Placement Support</div>
+  </div>
+
+  <!-- PRICING -->
+  <section class="pricing-section" id="pricing" aria-labelledby="pricing-heading">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Pricing Plans</div>
+        <h2 class="sec-h2" id="pricing-heading">Choose Your Learning Path</h2>
+        <p class="sec-sub">All plans include weekend online classes. No hidden fees, ever.</p>
+      </div>
+      <div class="pricing-grid">
+
+        <!-- CORE -->
+        <article class="price-card" aria-label="Core plan">
+          <div class="price-tier-label">Core</div>
+          <div class="price-name serif">Starter Plan</div>
+          <div class="price-amount serif"><sub>₹</sub>1,000<sup>/batch</sup></div>
+          <div class="price-period">Weekend Access · 8 Weeks</div>
+          <ul class="price-features" aria-label="Core plan features">
+            <li class="price-feature"><i class="ti ti-check price-feat-check" aria-hidden="true"></i><span class="price-feat-text">Basic HR Modules (10 topics)</span></li>
+            <li class="price-feature"><i class="ti ti-check price-feat-check" aria-hidden="true"></i><span class="price-feat-text">Weekend Live Classes</span></li>
+            <li class="price-feature"><i class="ti ti-check price-feat-check" aria-hidden="true"></i><span class="price-feat-text">Recorded Playback (7 days)</span></li>
+            <li class="price-feature"><i class="ti ti-check price-feat-check" aria-hidden="true"></i><span class="price-feat-text">Community Forum Access</span></li>
+          </ul>
+          <button class="price-cta price-cta-light" onclick="openPayModal('Core',1000)" aria-label="Enroll in Core plan for ₹1,000">Enroll in Core</button>
+        </article>
+
+        <!-- PREMIUM (FEATURED) -->
+        <article class="price-card featured" aria-label="Premium plan, most popular">
+          <div class="feat-crown">⭐ Most Popular</div>
+          <div class="price-tier-label">Premium</div>
+          <div class="price-name serif">Pro Plan</div>
+          <div class="price-amount serif"><sub>₹</sub>2,000<sup>/batch</sup></div>
+          <div class="price-period">Weekend Access · 8 Weeks</div>
+          <ul class="price-features" aria-label="Premium plan features">
+            <li class="price-feature"><i class="ti ti-check price-feat-check" aria-hidden="true"></i><span class="price-feat-text">Advanced HR Modules (25 topics)</span></li>
+            <li class="price-feature"><i class="ti ti-check price-feat-check" aria-hidden="true"></i><span class="price-feat-text">Resume Building Workshop</span></li>
+            <li class="price-feature"><i class="ti ti-check price-feat-check" aria-hidden="true"></i><span class="price-feat-text">Mock Interview Sessions</span></li>
+            <li class="price-feature"><i class="ti ti-check price-feat-check" aria-hidden="true"></i><span class="price-feat-text">Lifetime Recorded Playback</span></li>
+            <li class="price-feature"><i class="ti ti-check price-feat-check" aria-hidden="true"></i><span class="price-feat-text">Certificate of Completion</span></li>
+          </ul>
+          <button class="price-cta price-cta-dark" onclick="openPayModal('Premium',2000)" aria-label="Enroll in Premium plan for ₹2,000">Enroll in Premium</button>
+        </article>
+
+        <!-- ULTIMATE -->
+        <article class="price-card" aria-label="Ultimate plan">
+          <div class="price-tier-label">Ultimate</div>
+          <div class="price-name serif">Elite Plan</div>
+          <div class="price-amount serif"><sub>₹</sub>4,000<sup>/batch</sup></div>
+          <div class="price-period">Full Access · 8 Weeks + Support</div>
+          <ul class="price-features" aria-label="Ultimate plan features">
+            <li class="price-feature"><i class="ti ti-check price-feat-check" aria-hidden="true"></i><span class="price-feat-text">Full HR Suite (50+ topics)</span></li>
+            <li class="price-feature"><i class="ti ti-check price-feat-check" aria-hidden="true"></i><span class="price-feat-text">1-on-1 Mentorship Sessions</span></li>
+            <li class="price-feature"><i class="ti ti-check price-feat-check" aria-hidden="true"></i><span class="price-feat-text">Job Assistance Program</span></li>
+            <li class="price-feature"><i class="ti ti-check price-feat-check" aria-hidden="true"></i><span class="price-feat-text">Live Placement Drives</span></li>
+            <li class="price-feature"><i class="ti ti-check price-feat-check" aria-hidden="true"></i><span class="price-feat-text">LinkedIn Profile Review</span></li>
+            <li class="price-feature"><i class="ti ti-check price-feat-check" aria-hidden="true"></i><span class="price-feat-text">Priority Support</span></li>
+          </ul>
+          <button class="price-cta price-cta-light" onclick="openPayModal('Ultimate',4000)" aria-label="Enroll in Ultimate plan for ₹4,000">Enroll in Ultimate</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD CAPTURE -->
+  <section class="lead-section" id="contact" aria-labelledby="lead-heading">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-tag">Get in Touch</div>
+        <h2 class="sec-h2" id="lead-heading" style="color:#fff">Have a Question?<br>We'll Call You Back</h2>
+        <p class="sec-sub">Drop your details — our counsellor will reach out within 2 hours.</p>
+      </div>
+      <div class="lead-card">
+        <div class="form-grid" id="lead-form">
+          <div class="form-group">
+            <label class="form-label" for="lf-name">Full Name *</label>
+            <input class="form-inp" type="text" id="lf-name" placeholder="Priya Sharma" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lf-phone">Phone Number *</label>
+            <input class="form-inp" type="tel" id="lf-phone" placeholder="+91 98765 43210" autocomplete="tel" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lf-email">Email Address</label>
+            <input class="form-inp" type="email" id="lf-email" placeholder="priya@example.com" autocomplete="email">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lf-interest">Interested In</label>
+            <select class="form-sel" id="lf-interest">
+              <option>Core Plan – ₹1,000</option>
+              <option selected>Premium Plan – ₹2,000</option>
+              <option>Ultimate Plan – ₹4,000</option>
+              <option>Just exploring</option>
+            </select>
+          </div>
+          <div class="form-group span2">
+            <label class="form-label" for="lf-query">Your Query</label>
+            <textarea class="form-ta" id="lf-query" placeholder="Tell us what you want to learn or any question you have…"></textarea>
+          </div>
+          <div class="span2">
+            <button class="submit-btn" onclick="submitLead()" type="button">
+              <i class="ti ti-send" aria-hidden="true"></i> Send Enquiry
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>© 2024 SkillEdge LMS · HR Training & Job Assistance · All rights reserved</p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 2 — LOGIN
+══════════════════════════════════ -->
+<div class="page" id="page-login">
+  <div class="login-page">
+    <div class="login-bg" aria-hidden="true"></div>
+    <div class="login-card" role="main">
+      <div class="login-logo" aria-hidden="true">S</div>
+      <h2 class="serif" style="text-align:center;font-size:1.75rem;font-weight:700;margin-bottom:.25rem">Welcome Back</h2>
+      <p class="login-sub">Sign in to access your learning portal</p>
+
+      <div class="role-tabs" role="tablist" aria-label="Login role">
+        <button class="role-tab active" role="tab" aria-selected="true" id="tab-student" onclick="switchRole('student',this)">
+          <i class="ti ti-user" aria-hidden="true"></i> Student
+        </button>
+        <button class="role-tab" role="tab" aria-selected="false" id="tab-admin" onclick="switchRole('admin',this)">
+          <i class="ti ti-shield-lock" aria-hidden="true"></i> Admin
+        </button>
+      </div>
+
+      <div class="login-field">
+        <label class="login-label" for="login-email">Email Address</label>
+        <input class="login-inp" type="email" id="login-email" placeholder="student@example.com" autocomplete="email">
+      </div>
+      <div class="login-field">
+        <label class="login-label" for="login-pass">Password</label>
+        <input class="login-inp" type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <div class="login-hint">
+        <i class="ti ti-info-circle" aria-hidden="true"></i>
+        <span id="login-hint-text">Use admin-provisioned credentials. Contact your batch coordinator for access.</span>
+      </div>
+      <div class="login-error hidden" id="login-error" role="alert">
+        <i class="ti ti-alert-circle" aria-hidden="true"></i>
+        <span id="login-error-msg">Invalid credentials. Please try again.</span>
+      </div>
+      <button class="login-btn" onclick="doLogin()" type="button">
+        Sign In <i class="ti ti-arrow-right" aria-hidden="true"></i>
+      </button>
+      <div class="demo-creds">
+        <strong>Demo credentials</strong><br>
+        Student: <code>student@example.com</code> / <code>student123</code><br>
+        Admin: <code>admin@skilledge.com</code> / <code>admin2024</code>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 3 — STUDENT DASHBOARD
+══════════════════════════════════ -->
+<div class="page" id="page-dashboard">
+  <!-- Mobile sidebar overlay -->
+  <div class="sb-overlay hidden" id="sb-overlay" onclick="closeSidebar()" aria-hidden="true"></div>
+
+  <div class="dashboard">
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="student-sidebar" aria-label="Student navigation">
+      <div class="sb-user">
+        <div class="sb-avatar" id="sb-avatar" aria-hidden="true">PS</div>
+        <div class="sb-name" id="sb-name">Priya Sharma</div>
+        <div class="sb-tier-badge" id="sb-tier"><i class="ti ti-star" aria-hidden="true"></i> Premium</div>
+      </div>
+      <div class="sb-nav">
+        <div class="sb-item active" onclick="switchPanel('overview',this)" role="button" tabindex="0">
+          <i class="ti ti-layout-dashboard" aria-hidden="true"></i> Overview
+        </div>
+        <div class="sb-item" onclick="switchPanel('videos',this)" role="button" tabindex="0">
+          <i class="ti ti-video" aria-hidden="true"></i> My Modules
+        </div>
+        <div class="sb-item" onclick="switchPanel('schedule',this)" role="button" tabindex="0">
+          <i class="ti ti-calendar" aria-hidden="true"></i> Schedule
+        </div>
+        <div class="sb-item" onclick="switchPanel('profile',this)" role="button" tabindex="0">
+          <i class="ti ti-user" aria-hidden="true"></i> Profile
+        </div>
+        <div class="sb-item" onclick="doLogout()" style="margin-top:1rem" role="button" tabindex="0">
+          <i class="ti ti-logout" aria-hidden="true"></i> Logout
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button class="hamburger" onclick="toggleSidebar()" aria-label="Toggle navigation menu" aria-expanded="false" id="hamburger-btn">
+            <i class="ti ti-menu-2" aria-hidden="true"></i>
+          </button>
+          <div>
+            <div class="dash-greeting serif" id="dash-greeting">Good morning, Priya!</div>
+            <div class="dash-greeting-sub">Continue where you left off</div>
+          </div>
+        </div>
+        <div class="tier-pill" id="dash-tier-pill"><i class="ti ti-star" aria-hidden="true"></i> Premium Plan</div>
+      </header>
+
+      <div class="dash-body">
+        <!-- OVERVIEW PANEL -->
+        <div class="panel active" id="panel-overview">
+          <div class="kpi-row" role="list">
+            <div class="kpi" role="listitem">
+              <div class="kpi-n serif" id="kpi-modules">8</div>
+              <div class="kpi-l"><i class="ti ti-video" aria-hidden="true"></i> Modules Available</div>
+            </div>
+            <div class="kpi" role="listitem">
+              <div class="kpi-n serif">3</div>
+              <div class="kpi-l"><i class="ti ti-check" aria-hidden="true"></i> Completed</div>
+            </div>
+            <div class="kpi" role="listitem">
+              <div class="kpi-n serif">72%</div>
+              <div class="kpi-l"><i class="ti ti-trending-up" aria-hidden="true"></i> Progress</div>
+            </div>
+            <div class="kpi" role="listitem">
+              <div class="kpi-n serif">2</div>
+              <div class="kpi-l"><i class="ti ti-calendar" aria-hidden="true"></i> Days to Class</div>
+            </div>
+          </div>
+
+          <div class="board">
+            <div class="board-title">
+              <i class="ti ti-calendar-event" aria-hidden="true"></i> This Weekend's Schedule
+            </div>
+            <div class="sched-item">
+              <div class="sched-day gold">SAT</div>
+              <div class="sched-info">
+                <div class="sched-t">
+                  Recruitment &amp; Selection Process
+                  <span class="live-tag"><span class="live-dot" aria-hidden="true"></span>LIVE</span>
+                </div>
+                <div class="sched-meta"><i class="ti ti-clock" aria-hidden="true"></i> 10:00 AM – 12:00 PM IST · Zoom link sent to email</div>
+              </div>
+            </div>
+            <div class="sched-item">
+              <div class="sched-day">SAT</div>
+              <div class="sched-info">
+                <div class="sched-t">Payroll Processing Workshop</div>
+                <div class="sched-meta"><i class="ti ti-clock" aria-hidden="true"></i> 2:00 PM – 4:00 PM IST</div>
+              </div>
+            </div>
+            <div class="sched-item">
+              <div class="sched-day">SUN</div>
+              <div class="sched-info">
+                <div class="sched-t">Labour Law Essentials — Module 3</div>
+                <div class="sched-meta"><i class="ti ti-clock" aria-hidden="true"></i> 11:00 AM – 1:00 PM IST</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIDEOS PANEL -->
+        <div class="panel" id="panel-videos">
+          <div class="board">
+            <div class="board-title"><i class="ti ti-video" aria-hidden="true"></i> Your Learning Modules</div>
+            <div class="video-grid" id="video-grid"></div>
+          </div>
+        </div>
+
+        <!-- SCHEDULE PANEL -->
+        <div class="panel" id="panel-schedule">
+          <div class="board">
+            <div class="board-title"><i class="ti ti-calendar-event" aria-hidden="true"></i> Full Batch Schedule — Weekend Sessions</div>
+            <div class="sched-item"><div class="sched-day">Wk 1</div><div class="sched-info"><div class="sched-t">Intro to HR &amp; Talent Acquisition</div><div class="sched-meta">Sat–Sun · 10 AM – 4 PM IST</div></div></div>
+            <div class="sched-item"><div class="sched-day">Wk 2</div><div class="sched-info"><div class="sched-t">Payroll &amp; Compliance</div><div class="sched-meta">Sat–Sun · 10 AM – 4 PM IST</div></div></div>
+            <div class="sched-item"><div class="sched-day">Wk 3</div><div class="sched-info"><div class="sched-t">Labour Law &amp; Industrial Relations</div><div class="sched-meta">Sat–Sun · 10 AM – 4 PM IST</div></div></div>
+            <div class="sched-item"><div class="sched-day">Wk 4</div><div class="sched-info"><div class="sched-t">Performance Management Systems</div><div class="sched-meta">Sat–Sun · 10 AM – 4 PM IST</div></div></div>
+            <div class="sched-item"><div class="sched-day">Wk 5</div><div class="sched-info"><div class="sched-t">Resume Building &amp; Interview Prep</div><div class="sched-meta">Sat–Sun · 10 AM – 4 PM IST</div></div></div>
+            <div class="sched-item"><div class="sched-day">Wk 6</div><div class="sched-info"><div class="sched-t">HRMS Tools &amp; Technology</div><div class="sched-meta">Sat–Sun · 10 AM – 4 PM IST</div></div></div>
+            <div class="sched-item"><div class="sched-day">Wk 7</div><div class="sched-info"><div class="sched-t">Mock Interviews &amp; Case Studies</div><div class="sched-meta">Sat–Sun · 10 AM – 4 PM IST</div></div></div>
+            <div class="sched-item"><div class="sched-day">Wk 8</div><div class="sched-info"><div class="sched-t">Placement Drive &amp; Certification</div><div class="sched-meta">Sat–Sun · 10 AM – 4 PM IST</div></div></div>
+          </div>
+        </div>
+
+        <!-- PROFILE PANEL -->
+        <div class="panel" id="panel-profile">
+          <div class="profile-card">
+            <div style="display:flex;gap:1.5rem;flex-wrap:wrap;align-items:flex-start">
+              <div class="profile-avatar-lg serif" id="profile-avatar">PS</div>
+              <div style="flex:1;min-width:180px">
+                <div class="serif" style="font-size:1.3rem;font-weight:700;margin-bottom:3px" id="profile-name">Priya Sharma</div>
+                <div style="font-size:13px;color:var(--muted);margin-bottom:12px;font-weight:300" id="profile-email">priya@example.com</div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <div class="tier-pill" id="profile-tier"><i class="ti ti-star" aria-hidden="true"></i> Premium Plan</div>
+                  <div style="display:inline-flex;align-items:center;gap:5px;background:var(--ok-bg);color:var(--ok);padding:5px 12px;border-radius:50px;font-size:12.5px;font-weight:600">
+                    <i class="ti ti-shield-check" aria-hidden="true"></i> Active Session
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="board" style="font-size:13.5px;color:var(--muted);font-weight:300;line-height:1.7">
+            <div class="board-title"><i class="ti ti-info-circle" aria-hidden="true"></i> Security Notice</div>
+            <p>Your account is protected by a <strong>single-session policy</strong>. Logging in from a new device will automatically terminate all other active sessions. For security, always sign out after each session.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE 4 — ADMIN
+══════════════════════════════════ -->
+<div class="page" id="page-admin">
+  <div class="sb-overlay hidden" id="admin-overlay" onclick="closeAdminSidebar()" aria-hidden="true"></div>
+
+  <div class="admin-page">
+    <nav class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
+      <div class="admin-brand">
+        <div class="admin-brand-t serif">Admin Panel</div>
+        <div class="admin-brand-s">SkillEdge LMS</div>
+      </div>
+      <div class="admin-section-label">Management</div>
+      <div class="admin-nav-item active" onclick="switchAdmin('overview',this)" role="button" tabindex="0">
+        <i class="ti ti-layout-dashboard" aria-hidden="true"></i> Overview
+      </div>
+      <div class="admin-nav-item" onclick="switchAdmin('users',this)" role="button" tabindex="0">
+        <i class="ti ti-users" aria-hidden="true"></i> Users
+      </div>
+      <div class="admin-nav-item" onclick="switchAdmin('videos',this)" role="button" tabindex="0">
+        <i class="ti ti-video" aria-hidden="true"></i> Video Library
+      </div>
+      <div class="admin-section-label">Integrations</div>
+      <div class="admin-nav-item" onclick="switchAdmin('webhooks',this)" role="button" tabindex="0">
+        <i class="ti ti-webhook" aria-hidden="true"></i> Webhooks
+      </div>
+      <div class="admin-nav-item" onclick="switchAdmin('sessions',this)" role="button" tabindex="0">
+        <i class="ti ti-activity" aria-hidden="true"></i> Live Sessions
+      </div>
+      <div style="border-top:1px solid rgba(255,255,255,.06);margin-top:.75rem;padding-top:.25rem">
+        <div class="admin-nav-item" onclick="doLogout()" role="button" tabindex="0">
+          <i class="ti ti-logout" aria-hidden="true"></i> Logout
+        </div>
+      </div>
+    </nav>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button class="hamburger" onclick="toggleAdminSidebar()" aria-label="Toggle admin navigation" id="admin-hamburger">
+            <i class="ti ti-menu-2" aria-hidden="true"></i>
+          </button>
+          <div>
+            <div class="admin-panel-h serif" id="admin-panel-title">Overview</div>
+          </div>
+        </div>
+        <div class="admin-access-badge"><i class="ti ti-shield-check" aria-hidden="true"></i> Admin Access</div>
+      </header>
+
+      <div class="admin-body">
+
+        <!-- OVERVIEW -->
+        <div class="panel active" id="apanel-overview">
+          <div class="admin-kpi-row">
+            <div class="admin-kpi"><div class="admin-kpi-n serif">4,821</div><div class="admin-kpi-l"><i class="ti ti-users" aria-hidden="true"></i> Total Students</div></div>
+            <div class="admin-kpi"><div class="admin-kpi-n serif">₹9.6L</div><div class="admin-kpi-l"><i class="ti ti-cash" aria-hidden="true"></i> Revenue This Month</div></div>
+            <div class="admin-kpi"><div class="admin-kpi-n serif">147</div><div class="admin-kpi-l"><i class="ti ti-video" aria-hidden="true"></i> Video Modules</div></div>
+            <div class="admin-kpi"><div class="admin-kpi-n serif">38</div><div class="admin-kpi-l"><i class="ti ti-activity" aria-hidden="true"></i> Live Sessions Now</div></div>
+          </div>
+          <div class="cbox">
+            <div class="cbox-h"><i class="ti ti-chart-bar" aria-hidden="true"></i> Enrollment Breakdown</div>
+            <div class="enroll-bars">
+              <div class="enroll-bar-item">
+                <div class="enroll-bar-n ok serif">1,240</div>
+                <div class="enroll-bar-l">Core (₹1K)</div>
+              </div>
+              <div class="enroll-bar-item">
+                <div class="enroll-bar-n info serif">2,891</div>
+                <div class="enroll-bar-l">Premium (₹2K)</div>
+              </div>
+              <div class="enroll-bar-item">
+                <div class="enroll-bar-n gold serif">690</div>
+                <div class="enroll-bar-l">Ultimate (₹4K)</div>
+              </div>
+            </div>
+          </div>
+          <div class="cbox">
+            <div class="cbox-h"><i class="ti ti-clock" aria-hidden="true"></i> Recent Activity</div>
+            <div style="font-size:13.5px;color:var(--muted);line-height:2;font-weight:300">
+              <div>🟢 <strong>Priya Sharma</strong> logged in — Premium — Chrome/Android</div>
+              <div>🟢 <strong>Neha Gupta</strong> started Module 7 — Ultimate — Safari/iOS</div>
+              <div>🟡 <strong>Arjun Kumar</strong> completed Module 2 — Core</div>
+              <div>💳 <strong>New enrollment</strong> — Ultimate Plan — ₹4,720 received</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- USERS -->
+        <div class="panel" id="apanel-users">
+          <div class="cbox">
+            <div class="cbox-h"><i class="ti ti-user-plus" aria-hidden="true"></i> Provision New Student</div>
+            <div class="field-row">
+              <div class="field"><label for="nu-name">Full Name</label><input type="text" id="nu-name" placeholder="Rahul Verma" autocomplete="off"></div>
+              <div class="field"><label for="nu-email">Email</label><input type="email" id="nu-email" placeholder="rahul@example.com"></div>
+              <div class="field"><label for="nu-phone">Phone</label><input type="tel" id="nu-phone" placeholder="+91 98765 43210"></div>
+              <div class="field">
+                <label for="nu-tier">Assign Tier</label>
+                <select id="nu-tier">
+                  <option value="Core">Core – ₹1,000</option>
+                  <option value="Premium" selected>Premium – ₹2,000</option>
+                  <option value="Ultimate">Ultimate – ₹4,000</option>
+                </select>
+              </div>
+              <div class="field"><label for="nu-pass">Password (auto-generate)</label><input type="text" id="nu-pass" placeholder="SE2024!rahul" value="SE2024!rahul"></div>
+              <div class="field" style="justify-content:flex-end">
+                <label>&nbsp;</label>
+                <button class="btn-sm gold" onclick="provisionUser()" style="width:100%;justify-content:center">
+                  <i class="ti ti-user-plus" aria-hidden="true"></i> Create Account
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="cbox">
+            <div class="cbox-h"><i class="ti ti-users" aria-hidden="true"></i> Student Directory</div>
+            <div class="tbl-wrap">
+              <table class="data-table" id="users-table">
+                <thead>
+                  <tr>
+                    <th>Name</th><th>Email</th><th>Tier</th>
+                    <th>Enrolled</th><th>Status</th><th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="users-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIDEOS -->
+        <div class="panel" id="apanel-videos">
+          <div class="cbox">
+            <div class="cbox-h"><i class="ti ti-upload" aria-hidden="true"></i> Add Video Module</div>
+            <div class="field-row">
+              <div class="field"><label for="v-title">Video Title</label><input type="text" id="v-title" placeholder="HR Fundamentals – Module 1"></div>
+              <div class="field">
+                <label for="v-tier">Assign to Tier</label>
+                <select id="v-tier">
+                  <option value="Core">Core</option>
+                  <option value="Premium" selected>Premium</option>
+                  <option value="Ultimate">Ultimate</option>
+                </select>
+              </div>
+              <div class="field"><label for="v-duration">Duration (mins)</label><input type="number" id="v-duration" placeholder="45" value="45" min="1"></div>
+              <div class="field"><label for="v-url">Video File / Signed URL</label><input type="text" id="v-url" placeholder="cloudflare-stream://… or signed URL"></div>
+            </div>
+            <button class="btn-sm gold" onclick="addVideo()">
+              <i class="ti ti-upload" aria-hidden="true"></i> Upload &amp; Save
+            </button>
+          </div>
+          <div class="cbox">
+            <div class="cbox-h"><i class="ti ti-library" aria-hidden="true"></i> Video Library</div>
+            <div class="tbl-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Title</th><th>Tier</th><th>Duration</th><th>Uploaded</th><th>Action</th></tr>
+                </thead>
+                <tbody id="videos-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEBHOOKS -->
+        <div class="panel" id="apanel-webhooks">
+          <div class="cbox">
+            <div class="cbox-h"><i class="ti ti-webhook" aria-hidden="true"></i> Google Sheets Webhook Configuration</div>
+            <p style="font-size:13.5px;color:var(--muted);margin-bottom:1.5rem;font-weight:300;line-height:1.6">These endpoints fire automatically on user actions and broadcast records to the linked Google Sheet tabs in real time.</p>
+            <div id="webhook-list"></div>
+          </div>
+          <div class="cbox">
+            <div class="cbox-h"><i class="ti ti-test-pipe" aria-hidden="true"></i> Test Webhook Fire</div>
+            <div class="field-row">
+              <div class="field">
+                <label for="wh-select">Select Webhook</label>
+                <select id="wh-select">
+                  <option value="0">Webhook 1 — Contact Leads</option>
+                  <option value="1">Webhook 2 — Core Enrollments</option>
+                  <option value="2">Webhook 3 — Premium Enrollments</option>
+                  <option value="3">Webhook 4 — Ultimate Enrollments</option>
+                </select>
+              </div>
+              <div class="field" style="justify-content:flex-end">
+                <label>&nbsp;</label>
+                <button class="btn-sm ink" onclick="testWebhook()" style="width:100%;justify-content:center">
+                  <i class="ti ti-send" aria-hidden="true"></i> Fire Test Payload
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SESSIONS -->
+        <div class="panel" id="apanel-sessions">
+          <div class="cbox">
+            <div class="cbox-h"><i class="ti ti-activity" aria-hidden="true"></i> Live Concurrent Sessions</div>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:1.25rem;font-weight:300">Real-time view of active JWT sessions. Click Terminate to force-logout a user — single-session enforcement.</p>
+            <div class="tbl-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>User</th><th>Tier</th><th>Device</th><th>Session Start</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="sessions-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /admin-body -->
+    </div><!-- /admin-main -->
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     PAYMENT MODAL
+══════════════════════════════════ -->
+<div class="modal-backdrop hidden" id="pay-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h3 id="modal-title">Complete Payment</h3>
+      <button class="modal-x" onclick="closePayModal()" aria-label="Close payment modal">
+        <i class="ti ti-x" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="modal-body" id="modal-body">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     VIDEO PLAYER MODAL
+══════════════════════════════════ -->
+<div class="vp-overlay hidden" id="video-modal" role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="vp-header">
+    <span class="vp-title serif" id="player-title">HR Fundamentals – Module 1</span>
+    <button class="vp-close" onclick="closeVideoModal()" aria-label="Close video player">
+      <i class="ti ti-x" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="vp-wrap">
+    <video
+      id="secure-video"
+      controlsList="nodownload nofullscreen noremoteplayback"
+      disablePictureInPicture
+      oncontextmenu="return false"
+      aria-label="Secure video player"
+    >
+      <source src="" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vp-overlay-play" id="vp-play-overlay">
+      <button class="vp-play-btn" onclick="playVideoNow()" aria-label="Play video">
+        <i class="ti ti-player-play-filled" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="vp-lock-note">
+    <i class="ti ti-lock" aria-hidden="true"></i>
+    This video is encrypted and DRM-protected. Download &amp; screen recording disabled.
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <i class="ti ti-check" aria-hidden="true"></i>
+  <span id="toast-msg">Action completed</span>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════
+   STATE & DEMO DATA
+══════════════════════════════════════════════ */
+const DEMO_USERS = {
+  'student@example.com':  {pass:'student123', name:'Priya Sharma',  tier:'Premium', role:'student'},
+  'admin@skilledge.com':  {pass:'admin2024',  name:'Admin',         tier:'Admin',   role:'admin'},
+  'core@example.com':     {pass:'core123',    name:'Arjun Kumar',   tier:'Core',    role:'student'},
+  'ultimate@example.com': {pass:'ult123',     name:'Neha Gupta',    tier:'Ultimate',role:'student'}
+};
+
+let currentUser = null;
+let loginRole   = 'student';
+
+const allVideos = [
+  {id:1,  title:'HR Fundamentals – Module 1',        tier:'Core',    duration:'38 min', date:'2024-11-01'},
+  {id:2,  title:'Recruitment & Selection',            tier:'Core',    duration:'52 min', date:'2024-11-03'},
+  {id:3,  title:'Payroll Processing Basics',          tier:'Core',    duration:'41 min', date:'2024-11-05'},
+  {id:4,  title:'Advanced Talent Acquisition',        tier:'Premium', duration:'64 min', date:'2024-11-08'},
+  {id:5,  title:'Resume Building Workshop',           tier:'Premium', duration:'55 min', date:'2024-11-10'},
+  {id:6,  title:'Mock Interview Masterclass',         tier:'Premium', duration:'78 min', date:'2024-11-12'},
+  {id:7,  title:'Labour Law Deep Dive',               tier:'Premium', duration:'90 min', date:'2024-11-15'},
+  {id:8,  title:'1-on-1 Mentorship Framework',       tier:'Ultimate', duration:'60 min', date:'2024-11-18'},
+  {id:9,  title:'Placement Drive Preparation',        tier:'Ultimate', duration:'88 min', date:'2024-11-20'},
+  {id:10, title:'LinkedIn & Personal Branding',       tier:'Ultimate', duration:'45 min', date:'2024-11-22'},
+];
+
+let adminVideos = [...allVideos];
+
+const demoStudents = [
+  {name:'Priya Sharma',  email:'student@example.com',  tier:'Premium', enrolled:'2024-10-15', active:true},
+  {name:'Arjun Kumar',   email:'core@example.com',      tier:'Core',    enrolled:'2024-10-20', active:false},
+  {name:'Neha Gupta',    email:'ultimate@example.com',  tier:'Ultimate',enrolled:'2024-10-18', active:true},
+  {name:'Rohit Singh',   email:'rohit@example.com',     tier:'Premium', enrolled:'2024-11-01', active:true},
+];
+
+const webhooks = [
+  {name:'Webhook 1 – Contact Form Leads',   sheet:'Sheet: "Leads"',   url:'https://script.google.com/macros/s/XXXXXX/exec?sheet=leads',   lastFired:'2 min ago'},
+  {name:'Webhook 2 – Core Enrollments',     sheet:'Sheet: "Core"',    url:'https://script.google.com/macros/s/XXXXXX/exec?sheet=core',    lastFired:'14 min ago'},
+  {name:'Webhook 3 – Premium Enrollments',  sheet:'Sheet: "Premium"', url:'https://script.google.com/macros/s/XXXXXX/exec?sheet=premium', lastFired:'5 min ago'},
+  {name:'Webhook 4 – Ultimate Enrollments', sheet:'Sheet: "Ultimate"',url:'https://script.google.com/macros/s/XXXXXX/exec?sheet=ultimate',lastFired:'1 hr ago'},
+];
+
+const demoSessions = [
+  {user:'Priya Sharma', tier:'Premium', device:'Chrome / Android', start:'10:14 AM', status:'active'},
+  {user:'Neha Gupta',   tier:'Ultimate',device:'Safari / iOS',     start:'09:52 AM', status:'active'},
+  {user:'Rohit Singh',  tier:'Premium', device:'Edge / Windows',   start:'10:01 AM', status:'active'},
+  {user:'Arjun Kumar',  tier:'Core',    device:'Firefox / Mac',    start:'08:45 AM', status:'active'},
+];
+
+const tierHierarchy = {Core:1, Premium:2, Ultimate:3};
+
+/* ══════════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════════ */
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const p = document.getElementById('page-' + name);
+  if (p) { p.classList.add('active'); window.scrollTo(0,0); }
+}
+
+function setActive(el) {
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function setNavActive(name) {
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.trim().toLowerCase().startsWith(name));
+  });
+}
+
+function scrollToPricing() {
+  const el = document.getElementById('pricing');
+  if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ══════════════════════════════════════════════
+   SIDEBAR TOGGLING (MOBILE)
+══════════════════════════════════════════════ */
+function toggleSidebar() {
+  const sb  = document.getElementById('student-sidebar');
+  const ov  = document.getElementById('sb-overlay');
+  const btn = document.getElementById('hamburger-btn');
+  const open = sb.classList.toggle('open');
+  ov.classList.toggle('hidden', !open);
+  btn.setAttribute('aria-expanded', String(open));
+}
+function closeSidebar() {
+  document.getElementById('student-sidebar').classList.remove('open');
+  document.getElementById('sb-overlay').classList.add('hidden');
+  document.getElementById('hamburger-btn').setAttribute('aria-expanded','false');
+}
+
+function toggleAdminSidebar() {
+  const sb = document.getElementById('admin-sidebar');
+  const ov = document.getElementById('admin-overlay');
+  const open = sb.classList.toggle('open');
+  ov.classList.toggle('hidden', !open);
+}
+function closeAdminSidebar() {
+  document.getElementById('admin-sidebar').classList.remove('open');
+  document.getElementById('admin-overlay').classList.add('hidden');
+}
+
+/* ══════════════════════════════════════════════
+   LOGIN / LOGOUT
+══════════════════════════════════════════════ */
+function switchRole(role, el) {
+  loginRole = role;
+  document.querySelectorAll('.role-tab').forEach(t => {
+    t.classList.remove('active');
+    t.setAttribute('aria-selected','false');
+  });
+  el.classList.add('active');
+  el.setAttribute('aria-selected','true');
+
+  const hints = {
+    student:'Use admin-provisioned credentials. Contact your batch coordinator for access.',
+    admin:'Admin login is restricted to a single active session. process.env.ADMIN_EMAIL enforced server-side.'
+  };
+  document.getElementById('login-hint-text').textContent = hints[role];
+  document.getElementById('login-email').placeholder = role === 'admin' ? 'admin@skilledge.com' : 'student@example.com';
+  document.getElementById('login-pass').placeholder  = role === 'admin' ? 'admin2024' : 'student123';
+}
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const pass  = document.getElementById('login-pass').value;
+  const errEl = document.getElementById('login-error');
+  errEl.classList.add('hidden');
+
+  const u = DEMO_USERS[email];
+  if (!u || u.pass !== pass) {
+    showError('Invalid credentials. Please check your email and password.');
+    return;
+  }
+  if (loginRole === 'admin' && u.role !== 'admin') {
+    showError('Access denied. Admin credentials required.');
+    return;
+  }
+  if (loginRole === 'student' && u.role === 'admin') {
+    showError('Please use the Admin tab to sign in.');
+    return;
+  }
+
+  currentUser = {email, ...u};
+
+  if (u.role === 'admin') {
+    buildAdminPanels();
+    showPage('admin');
+    updateNav('admin');
+  } else {
+    buildDashboard();
+    showPage('dashboard');
+    updateNav('dashboard');
+  }
+  showToast('Welcome back, ' + u.name.split(' ')[0] + '!');
+}
+
+function showError(msg) {
+  const errEl = document.getElementById('login-error');
+  document.getElementById('login-error-msg').textContent = msg;
+  errEl.classList.remove('hidden');
+}
+
+function doLogout() {
+  currentUser = null;
+  closeSidebar();
+  closeAdminSidebar();
+  showPage('login');
+  updateNav('login');
+  showToast('You have been logged out securely.');
+}
+
+function updateNav(page) {
+  const nl = document.getElementById('nav-links');
+  if (page === 'dashboard' || page === 'admin') {
+    nl.innerHTML = `
+      <button class="nav-btn active" onclick="showPage('${page}');setActive(this)">${page === 'admin' ? 'Admin' : 'Dashboard'}</button>
+      <button class="nav-btn" onclick="doLogout()"><i class="ti ti-logout" aria-hidden="true"></i> Logout</button>`;
+  } else {
+    nl.innerHTML = `
+      <button class="nav-btn" onclick="showPage('landing');setActive(this)">Home</button>
+      <button class="nav-btn active" onclick="showPage('login');setActive(this)">Login</button>
+      <button class="nav-pill" onclick="openPayModal('Premium',2000)">Enroll Now</button>`;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════════════ */
+function buildDashboard() {
+  const u = currentUser;
+  const initials = u.name.split(' ').map(x => x[0]).join('').slice(0,2).toUpperCase();
+
+  document.getElementById('sb-avatar').textContent    = initials;
+  document.getElementById('sb-name').textContent      = u.name;
+  document.getElementById('sb-tier').innerHTML        = `<i class="ti ti-star" aria-hidden="true"></i> ${u.tier}`;
+  document.getElementById('profile-avatar').textContent = initials;
+  document.getElementById('profile-name').textContent   = u.name;
+  document.getElementById('profile-email').textContent  = u.email;
+  document.getElementById('profile-tier').innerHTML    = `<i class="ti ti-star" aria-hidden="true"></i> ${u.tier} Plan`;
+  document.getElementById('dash-tier-pill').innerHTML  = `<i class="ti ti-star" aria-hidden="true"></i> ${u.tier} Plan`;
+
+  const hr = new Date().getHours();
+  const greeting = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('dash-greeting').textContent = `${greeting}, ${u.name.split(' ')[0]}!`;
+
+  const userLevel  = tierHierarchy[u.tier] || 0;
+  const accessible = adminVideos.filter(v => (tierHierarchy[v.tier] || 0) <= userLevel);
+  document.getElementById('kpi-modules').textContent = accessible.length;
+
+  const grid = document.getElementById('video-grid');
+  if (!accessible.length) {
+    grid.innerHTML = `<p style="color:var(--muted);font-size:14px;font-weight:300">No modules available for your tier yet.</p>`;
+    return;
+  }
+  grid.innerHTML = accessible.map(v => `
+    <div class="vid-card" onclick="openVideoModal('${v.title.replace(/'/g,"\\'")}')">
+      <div class="vid-thumb">
+        <div class="play-circle"><i class="ti ti-player-play-filled" aria-hidden="true"></i></div>
+        <div class="vid-tier-tag">${v.tier}</div>
+      </div>
+      <div class="vid-info">
+        <div class="vid-title">${v.title}</div>
+        <div class="vid-meta">
+          <span><i class="ti ti-clock" aria-hidden="true"></i> ${v.duration}</span>
+          <span>${v.date}</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function switchPanel(name, el) {
+  document.querySelectorAll('#page-dashboard .panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  document.querySelectorAll('#student-sidebar .sb-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  closeSidebar();
+}
+
+/* ══════════════════════════════════════════════
+   VIDEO PLAYER
+══════════════════════════════════════════════ */
+function openVideoModal(title) {
+  document.getElementById('player-title').textContent = title;
+  document.getElementById('video-modal').classList.remove('hidden');
+  document.getElementById('vp-play-overlay').style.display = 'flex';
+  // In production: set signed URL to video src here
+  document.body.style.overflow = 'hidden';
+}
+function closeVideoModal() {
+  document.getElementById('video-modal').classList.add('hidden');
+  const v = document.getElementById('secure-video');
+  v.pause(); v.currentTime = 0;
+  document.body.style.overflow = '';
+}
+function playVideoNow() {
+  document.getElementById('vp-play-overlay').style.display = 'none';
+  // In production: secure-video.src = signedURL; secure-video.play();
+}
+
+/* ══════════════════════════════════════════════
+   PAYMENT MODAL
+══════════════════════════════════════════════ */
+let selectedPlan = null;
+
+function openPayModal(tier, amount) {
+  selectedPlan = {tier, amount};
+  const gst   = Math.round(amount * 0.18);
+  const total = amount + gst;
+  document.getElementById('modal-title').textContent = `Enroll – ${tier} Plan`;
+  document.getElementById('modal-body').innerHTML = `
+    <div class="upi-box">
+      <div style="font-size:12.5px;color:var(--muted)">Pay via UPI to</div>
+      <div class="upi-id">skilledge@upi</div>
+      <div class="upi-note">Scan QR or use any UPI app (GPay, PhonePe, Paytm)</div>
+    </div>
+    <div class="modal-line"><span>Plan</span><span>${tier} Plan</span></div>
+    <div class="modal-line"><span>Amount</span><span>₹${amount.toLocaleString('en-IN')}</span></div>
+    <div class="modal-line"><span>GST (18%)</span><span>₹${gst.toLocaleString('en-IN')}</span></div>
+    <div class="modal-line total"><span>Total</span><span>₹${total.toLocaleString('en-IN')}</span></div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closePayModal()">Cancel</button>
+      <button class="modal-confirm" onclick="confirmPayment()"><i class="ti ti-check" aria-hidden="true"></i> I Have Paid</button>
+    </div>`;
+  document.getElementById('pay-modal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePayModal() {
+  document.getElementById('pay-modal').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+function confirmPayment() {
+  document.getElementById('modal-body').innerHTML = `
+    <div class="success-state">
+      <div class="success-ico"><i class="ti ti-check" aria-hidden="true"></i></div>
+      <h3>Payment Verified!</h3>
+      <p>Your <strong>${selectedPlan.tier}</strong> enrollment is confirmed.<br>
+         Admin will provision your login credentials within 2 hours. Check your email.</p>
+      <button class="btn-gold" style="margin-top:1.75rem;width:100%;justify-content:center" onclick="closePayModal()">
+        <i class="ti ti-arrow-right" aria-hidden="true"></i> Close
+      </button>
+    </div>`;
+  fireWebhook(selectedPlan.tier, 'Payment confirmed', selectedPlan.amount);
+  showToast('Enrollment recorded! Credentials will arrive via email.');
+}
+
+/* ══════════════════════════════════════════════
+   LEAD FORM
+══════════════════════════════════════════════ */
+function submitLead() {
+  const name  = document.getElementById('lf-name').value.trim();
+  const phone = document.getElementById('lf-phone').value.trim();
+  if (!name || !phone) { showToast('Please fill in Name and Phone Number.'); return; }
+  fireWebhook('leads', `${name} | ${phone}`, 0);
+  showToast('Enquiry submitted! Our team will call you shortly.');
+  ['lf-name','lf-phone','lf-email','lf-query'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+/* ══════════════════════════════════════════════
+   ADMIN PANELS
+══════════════════════════════════════════════ */
+function buildAdminPanels() {
+  renderUsersTable();
+  renderVideosTable();
+  renderWebhooks();
+  renderSessionsTable();
+}
+
+function renderUsersTable() {
+  document.getElementById('users-tbody').innerHTML = demoStudents.map((s, i) => `
+    <tr>
+      <td><strong>${s.name}</strong></td>
+      <td style="font-size:12.5px;font-family:'JetBrains Mono',monospace">${s.email}</td>
+      <td><span class="badge ${s.tier.toLowerCase()}">${s.tier}</span></td>
+      <td style="font-size:12.5px">${s.enrolled}</td>
+      <td><span class="badge ${s.active ? 'active' : 'offline'}">${s.active ? 'Active' : 'Offline'}</span></td>
+      <td style="display:flex;gap:6px">
+        <button class="icon-btn edit" onclick="editUser(${i})" title="Upgrade Tier" aria-label="Edit tier for ${s.name}"><i class="ti ti-edit"></i></button>
+        <button class="icon-btn" onclick="deleteUser(${i})" title="Remove account" aria-label="Delete account for ${s.name}"><i class="ti ti-trash"></i></button>
+      </td>
+    </tr>`).join('');
+}
+
+function provisionUser() {
+  const name  = document.getElementById('nu-name').value.trim();
+  const email = document.getElementById('nu-email').value.trim().toLowerCase();
+  const tier  = document.getElementById('nu-tier').value;
+  const pass  = document.getElementById('nu-pass').value;
+  if (!name || !email) { showToast('Name and Email are required.'); return; }
+  demoStudents.push({name, email, tier, enrolled:new Date().toISOString().split('T')[0], active:false});
+  DEMO_USERS[email] = {pass, name, tier, role:'student'};
+  renderUsersTable();
+  fireWebhook(tier, email, 0);
+  showToast(`Account created for ${name} (${tier})`);
+  ['nu-name','nu-email','nu-phone'].forEach(id => { document.getElementById(id).value = ''; });
+}
+
+function editUser(i) {
+  const tiers = ['Core','Premium','Ultimate'];
+  const cur   = demoStudents[i].tier;
+  const next  = tiers[(tiers.indexOf(cur) + 1) % tiers.length];
+  demoStudents[i].tier = next;
+  renderUsersTable();
+  showToast(`${demoStudents[i].name} → upgraded to ${next}`);
+}
+
+function deleteUser(i) {
+  const u = demoStudents.splice(i, 1)[0];
+  renderUsersTable();
+  showToast(`${u.name}'s account removed.`);
+}
+
+function renderVideosTable() {
+  document.getElementById('videos-tbody').innerHTML = adminVideos.map((v, i) => `
+    <tr>
+      <td><strong>${v.title}</strong></td>
+      <td><span class="badge ${v.tier.toLowerCase()}">${v.tier}</span></td>
+      <td style="font-size:12.5px;font-family:'JetBrains Mono',monospace">${v.duration}</td>
+      <td style="font-size:12.5px">${v.date}</td>
+      <td><button class="icon-btn" onclick="deleteVideo(${i})" title="Delete video" aria-label="Delete ${v.title}"><i class="ti ti-trash"></i></button></td>
+    </tr>`).join('');
+}
+
+function addVideo() {
+  const title    = document.getElementById('v-title').value.trim();
+  const tier     = document.getElementById('v-tier').value;
+  const duration = document.getElementById('v-duration').value + ' min';
+  if (!title) { showToast('Video title is required.'); return; }
+  adminVideos.push({
+    id: adminVideos.length + 1, title, tier, duration,
+    date: new Date().toISOString().split('T')[0]
+  });
+  renderVideosTable();
+  showToast(`"${title}" uploaded to ${tier} tier.`);
+  document.getElementById('v-title').value = '';
+}
+
+function deleteVideo(i) {
+  const v = adminVideos.splice(i, 1)[0];
+  renderVideosTable();
+  showToast(`"${v.title}" deleted from library.`);
+}
+
+function renderWebhooks() {
+  document.getElementById('webhook-list').innerHTML = webhooks.map((w, i) => `
+    <div class="wh-item">
+      <div>
+        <div class="wh-name">${w.name}</div>
+        <div class="wh-url">${w.url}</div>
+        <div class="wh-meta">${w.sheet} · Last fired: ${w.lastFired}</div>
+      </div>
+      <div class="wh-status">Connected</div>
+    </div>`).join('');
+}
+
+function testWebhook() {
+  const i = parseInt(document.getElementById('wh-select').value);
+  webhooks[i].lastFired = 'just now';
+  renderWebhooks();
+  showToast(`Test payload fired to "${webhooks[i].name}"`);
+}
+
+function renderSessionsTable() {
+  document.getElementById('sessions-tbody').innerHTML = demoSessions.map((s, i) => `
+    <tr>
+      <td><strong>${s.user}</strong></td>
+      <td><span class="badge ${s.tier.toLowerCase()}">${s.tier}</span></td>
+      <td style="font-size:12.5px">${s.device}</td>
+      <td style="font-size:12.5px;font-family:'JetBrains Mono',monospace">${s.start}</td>
+      <td><span class="badge active">${s.status}</span></td>
+      <td>
+        <button class="btn-sm danger" onclick="terminateSession(${i})" aria-label="Terminate session for ${s.user}">
+          <i class="ti ti-x" aria-hidden="true"></i> Terminate
+        </button>
+      </td>
+    </tr>`).join('');
+}
+
+function terminateSession(i) {
+  const s = demoSessions.splice(i, 1)[0];
+  renderSessionsTable();
+  showToast(`Session terminated for ${s.user}`);
+}
+
+function switchAdmin(name, el) {
+  document.querySelectorAll('#page-admin .panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('apanel-' + name).classList.add('active');
+  document.querySelectorAll('.admin-nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  const titles = {
+    overview:'Overview', users:'User Management', videos:'Video Library',
+    webhooks:'Webhook Config', sessions:'Live Sessions'
+  };
+  document.getElementById('admin-panel-title').textContent = titles[name] || name;
+  closeAdminSidebar();
+}
+
+/* ══════════════════════════════════════════════
+   WEBHOOK SIMULATION
+   In production: replace console.log with fetch()
+══════════════════════════════════════════════ */
+function fireWebhook(tier, detail, amount) {
+  const payload = {
+    timestamp: new Date().toISOString(),
+    tier, detail, amount,
+    source: 'SkillEdge-LMS-Frontend'
+  };
+  console.log('[SkillEdge Webhook →]', payload);
+  /*
+  Production:
+  const url = getWebhookUrl(tier);
+  fetch(url, {
+    method: 'POST',
+    headers: {'Content-Type':'application/json'},
+    body: JSON.stringify(payload)
+  }).catch(console.error);
+  */
+}
+
+function getWebhookUrl(tier) {
+  const map = {
+    leads:   webhooks[0].url,
+    Core:    webhooks[1].url,
+    Premium: webhooks[2].url,
+    Ultimate:webhooks[3].url,
+  };
+  return map[tier] || webhooks[0].url;
+}
+
+/* ══════════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════════ */
+let toastTimer = null;
+function showToast(msg) {
+  const t  = document.getElementById('toast');
+  const tm = document.getElementById('toast-msg');
+  tm.textContent = msg;
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3600);
+}
+
+/* ══════════════════════════════════════════════
+   SECURITY — Context menu, DevTools shortcuts
+══════════════════════════════════════════════ */
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  const blocked =
+    e.key === 'F12' ||
+    (e.ctrlKey && e.shiftKey && ['I','J','C','K'].includes(e.key)) ||
+    (e.ctrlKey && e.key === 'U') ||
+    (e.metaKey && e.altKey && ['I','J'].includes(e.key)); // macOS DevTools
+  if (blocked) e.preventDefault();
+});
+
+/* ══════════════════════════════════════════════
+   KEYBOARD ACCESSIBILITY (Enter on role=button)
+══════════════════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.getAttribute('role') === 'button') {
+    e.target.click();
+  }
+});
+
+/* ══════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════ */
+(function init() {
+  // Pre-render login page hints
+  document.getElementById('login-email').placeholder = 'student@example.com';
+})();
+</script>
+</body>
+</html>

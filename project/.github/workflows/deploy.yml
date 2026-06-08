@@ -1,0 +1,112 @@
+name: Deploy SkillEdge LMS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build with env injection
+        run: npm run build
+        env:
+          # ── Supabase ──
+          VITE_SUPABASE_URL:            ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY:       ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY:    ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_DB_URL:              ${{ secrets.SUPABASE_DB_URL }}
+
+          # ── App identity ──
+          VITE_APP_URL:                 ${{ secrets.VITE_APP_URL }}
+          VITE_APP_NAME:                ${{ secrets.VITE_APP_NAME || 'SkillEdge LMS' }}
+
+          # ── Admin ──
+          ADMIN_EMAIL:                  ${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD:               ${{ secrets.ADMIN_PASSWORD }}
+
+          # ── JWT / Session ──
+          JWT_SECRET:                   ${{ secrets.JWT_SECRET }}
+          SESSION_TTL_SECONDS:          ${{ secrets.SESSION_TTL_SECONDS || '28800' }}
+          COOKIE_NAME:                  ${{ secrets.COOKIE_NAME || 'se_session' }}
+
+          # ── Cloudflare Stream ──
+          CLOUDFLARE_ACCOUNT_ID:        ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_STREAM_API_TOKEN:   ${{ secrets.CLOUDFLARE_STREAM_API_TOKEN }}
+          CLOUDFLARE_STREAM_KEY_ID:      ${{ secrets.CLOUDFLARE_STREAM_KEY_ID }}
+          CLOUDFLARE_STREAM_PRIVATE_KEY: ${{ secrets.CLOUDFLARE_STREAM_PRIVATE_KEY }}
+          CLOUDFLARE_SIGNED_URL_TTL:     ${{ secrets.CLOUDFLARE_SIGNED_URL_TTL || '3600' }}
+
+          # ── Firebase ──
+          FIREBASE_PROJECT_ID:          ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_PRIVATE_KEY_ID:      ${{ secrets.FIREBASE_PRIVATE_KEY_ID }}
+          FIREBASE_PRIVATE_KEY:         ${{ secrets.FIREBASE_PRIVATE_KEY }}
+          FIREBASE_CLIENT_EMAIL:        ${{ secrets.FIREBASE_CLIENT_EMAIL }}
+          FIREBASE_STORAGE_BUCKET:      ${{ secrets.FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_API_KEY:        ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN:    ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID:     ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID:         ${{ secrets.VITE_FIREBASE_APP_ID }}
+
+          # ── Webhooks ──
+          WEBHOOK_LEADS:                ${{ secrets.WEBHOOK_LEADS }}
+          WEBHOOK_CORE:                 ${{ secrets.WEBHOOK_CORE }}
+          WEBHOOK_PREMIUM:              ${{ secrets.WEBHOOK_PREMIUM }}
+          WEBHOOK_ULTIMATE:             ${{ secrets.WEBHOOK_ULTIMATE }}
+          WEBHOOK_SECRET:               ${{ secrets.WEBHOOK_SECRET }}
+          VITE_WEBHOOK_LEADS:           ${{ secrets.WEBHOOK_LEADS }}
+          VITE_WEBHOOK_CORE:            ${{ secrets.WEBHOOK_CORE }}
+          VITE_WEBHOOK_PREMIUM:         ${{ secrets.WEBHOOK_PREMIUM }}
+          VITE_WEBHOOK_ULTIMATE:        ${{ secrets.WEBHOOK_ULTIMATE }}
+
+          # ── UPI / Razorpay ──
+          VITE_UPI_VPA:                 ${{ secrets.VITE_UPI_VPA || 'skilledge@upi' }}
+          RAZORPAY_KEY_ID:              ${{ secrets.RAZORPAY_KEY_ID }}
+          RAZORPAY_KEY_SECRET:          ${{ secrets.RAZORPAY_KEY_SECRET }}
+          VITE_RAZORPAY_KEY_ID:         ${{ secrets.VITE_RAZORPAY_KEY_ID }}
+
+          # ── Email (Resend) ──
+          RESEND_API_KEY:               ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM:                  ${{ secrets.RESEND_FROM || 'noreply@skilledge.com' }}
+
+          # ── Feature flags ──
+          VITE_DEBUG_WEBHOOKS:          ${{ secrets.VITE_DEBUG_WEBHOOKS || 'false' }}
+          VITE_SHOW_DEMO_CREDS:         ${{ secrets.VITE_SHOW_DEMO_CREDS || 'false' }}
+          VITE_SECURITY_HARDENING:      ${{ secrets.VITE_SECURITY_HARDENING || 'true' }}
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
